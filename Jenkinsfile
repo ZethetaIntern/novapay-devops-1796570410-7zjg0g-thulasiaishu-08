@@ -33,6 +33,33 @@ pipeline {
                 sh 'docker build -t novapay-frontend:${BUILD_NUMBER} ./frontend'
             }
         }
+
+        stage('Dependency Scan') {
+            steps {
+                script {
+                    def nodeWorkspace = env.WORKSPACE.replace(
+                        '/var/jenkins_home',
+                        '/jenkins_home'
+                    )
+
+                    sh """
+                        docker run --rm \
+                        -v jenkins_home:/jenkins_home \
+                        -w "${nodeWorkspace}/backend" \
+                        node:22-alpine \
+                        npm audit --audit-level=high
+                    """
+
+                    sh """
+                        docker run --rm \
+                        -v jenkins_home:/jenkins_home \
+                        -w "${nodeWorkspace}/frontend" \
+                        node:22-alpine \
+                        npm audit --audit-level=high
+                    """
+                }
+            }
+        }
     }
 
     post {
