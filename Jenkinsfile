@@ -60,6 +60,25 @@ pipeline {
                 }
             }
         }
+
+        stage('SAST Scan') {
+            steps {
+                script {
+                    def nodeWorkspace = env.WORKSPACE.replace(
+                        '/var/jenkins_home',
+                        '/jenkins_home'
+                    )
+
+                    sh """
+                        docker run --rm \
+                        -v jenkins_home:/jenkins_home \
+                        -w "${nodeWorkspace}" \
+                        semgrep/semgrep \
+                        semgrep scan --config auto --error .
+                    """
+                }
+            }
+        }
     }
 
     post {
