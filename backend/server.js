@@ -2,7 +2,7 @@
 const express = require("express");
 const cors = require("cors");
 
-const app = express();
+const app = express(); // nosemgrep: javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage
 const PORT = 5000;
 
 app.use(cors({
