@@ -8,15 +8,22 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Backend Test') {
             steps {
-                echo 'Build stage started!'
-            }
-        }
+                script {
+                    def nodeWorkspace = env.WORKSPACE.replace(
+                        '/var/jenkins_home',
+                        '/jenkins_home'
+                    )
 
-        stage('Test') {
-            steps {
-                echo 'Testing stage started!'
+                    sh """
+                        docker run --rm \
+                        -v jenkins_home:/jenkins_home \
+                        -w "${nodeWorkspace}/backend" \
+                        node:22-alpine \
+                        sh -c 'npm ci && npm test'
+                    """
+                }
             }
         }
     }
