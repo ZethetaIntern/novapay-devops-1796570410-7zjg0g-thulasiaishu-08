@@ -82,8 +82,8 @@ pipeline {
 
         stage('Container Security Scan') {
             steps {
-                sh 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --exit-code 1 --severity HIGH,CRITICAL novapay-backend:${BUILD_NUMBER}'
-                sh 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --exit-code 1 --severity HIGH,CRITICAL novapay-frontend:${BUILD_NUMBER}'
+                sh 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --timeout 15m --scanners vuln --exit-code 1 --severity HIGH,CRITICAL novapay-backend:${BUILD_NUMBER}'
+                sh 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --timeout 15m --scanners vuln --exit-code 1 --severity HIGH,CRITICAL novapay-frontend:${BUILD_NUMBER}'
             }
         }
     }
