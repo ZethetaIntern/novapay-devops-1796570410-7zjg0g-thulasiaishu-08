@@ -21,6 +21,11 @@ app.get("/health", (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`NovaPay backend running on port ${PORT}`);
-});
+// Start server only when this file is run directly
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`NovaPay backend running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
