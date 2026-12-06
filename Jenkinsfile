@@ -26,6 +26,13 @@ pipeline {
                 }
             }
         }
+
+        stage('Docker Image Build') {
+            steps {
+                sh 'docker build -t novapay-backend:${BUILD_NUMBER} ./backend'
+                sh 'docker build -t novapay-frontend:${BUILD_NUMBER} ./frontend'
+            }
+        }
     }
 
     post {
