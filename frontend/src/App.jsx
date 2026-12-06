@@ -6,7 +6,7 @@ function App() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/health")
+    fetch("/api/health")
       .then((response) => response.json())
       .then((data) => {
         setBackendStatus(data.status);
